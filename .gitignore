@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Large raw archive/video assets not used directly by static site
+*.zip
+*.mp4
+chrome_scroll_test/
+
