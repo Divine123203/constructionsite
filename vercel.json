@@ -1,6 +1,8 @@
 {
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "framework": null,
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/frames/(.*)",
@@ -22,4 +24,3 @@
     }
   ]
 }
-

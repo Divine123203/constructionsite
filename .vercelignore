@@ -1,0 +1,16 @@
+# Dependencies & Git
+node_modules/
+.git/
+
+# Unused / archive assets
+*.zip
+*.mp4
+chrome_scroll_test/
+new service image/
+service images/
+public/
+ArchitecturalShowcase.jsx
+ArchitecturalShowcase.tsx
+Gemini_Generated_Image_cm14rhcm14rhcm14.jpg
+images_test_day.jpg
+_architect.jpg

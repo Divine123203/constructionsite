@@ -211,7 +211,9 @@
           </div>
           <div class="mmbm-header-right">
             <p class="mmbm-statement">
-              MMBM harmonizes bioclimatic daylighting, monolithic natural stone, and smart ambient living. Each private estate is an enduring architectural study in tranquility, environmental thermal comfort, and generational permanence.
+              MMBM harmonizes bioclimatic daylighting, monolithic natural stone, and smart ambient living. Each private
+              estate is an enduring architectural study in tranquility, environmental thermal comfort, and generational
+              permanence.
             </p>
             <a href="#portfolio" class="mmbm-explore-link">
               <span>Explore All Developments</span>
@@ -224,13 +226,14 @@
 
         <!-- Part A: Interactive Day-to-Night Lighting Scrubber -->
         <div class="mmbm-scrubber-wrapper">
-          
+
           <!-- Mode Quick-Toggle Pills (Top Floating Control) -->
           <div class="mmbm-mode-pill-bar" role="group" aria-label="Lighting atmosphere mode">
             <button type="button" class="mmbm-pill-btn" id="btn-mode-day" data-pos="100">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="5"/>
-                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                <circle cx="12" cy="12" r="5" />
+                <path
+                  d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
               </svg>
               <span>Morning Light</span>
             </button>
@@ -239,49 +242,49 @@
             </button>
             <button type="button" class="mmbm-pill-btn" id="btn-mode-night" data-pos="0">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
               <span>Evening Ambience</span>
             </button>
           </div>
 
           <!-- Comparison Frame Container (16:9, max-height 640px) -->
-          <div 
-            id="day-night-container" 
-            class="mmbm-compare-frame" 
-            tabindex="0" 
-            role="slider" 
-            aria-label="Day to Night architectural lighting comparison slider"
-            aria-valuemin="0" 
-            aria-valuemax="100" 
+          <div id="day-night-container" class="mmbm-compare-frame" tabindex="0" role="slider"
+            aria-label="Day to Night architectural lighting comparison slider" aria-valuemin="0" aria-valuemax="100"
             aria-valuenow="50">
 
             <!-- Base Layer: Night Image (villa-night.jpg) -->
-            <img src="images/villa-night.jpg" alt="MMBM Signature Villa - Evening Architectural Illumination" class="mmbm-compare-img mmbm-img-night" draggable="false">
+            <img src="images/villa-night.jpg" alt="MMBM Signature Villa - Evening Architectural Illumination"
+              class="mmbm-compare-img mmbm-img-night" draggable="false">
 
             <!-- Overlay Layer: Day Image (villa-day.jpg) with clip-path -->
-            <div id="day-clip-overlay" class="mmbm-clip-overlay" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
-              <img src="images/villa-day.jpg" alt="MMBM Signature Villa - Bioclimatic Morning Daylight" class="mmbm-compare-img mmbm-img-day" draggable="false">
+            <div id="day-clip-overlay" class="mmbm-clip-overlay"
+              style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
+              <img src="images/villa-day.jpg" alt="MMBM Signature Villa - Bioclimatic Morning Daylight"
+                class="mmbm-compare-img mmbm-img-day" draggable="false">
             </div>
 
             <!-- Vertical Hairline Divider & Centered Circular Glass Handle -->
             <div id="compare-handle-bar" class="mmbm-handle-bar" style="left: 50%;">
               <div class="mmbm-hairline"></div>
               <div class="mmbm-glass-handle" title="Drag to compare Day vs Night lighting">
-                <svg class="handle-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="5"/>
-                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                <svg class="handle-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="5" />
+                  <path
+                    d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
                 </svg>
                 <div class="handle-arrows">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M15 18l-6-6 6-6"/>
+                    <path d="M15 18l-6-6 6-6" />
                   </svg>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M9 18l6-6-6-6"/>
+                    <path d="M9 18l6-6-6-6" />
                   </svg>
                 </div>
-                <svg class="handle-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                <svg class="handle-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
               </div>
             </div>
@@ -291,14 +294,15 @@
               <!-- Left dynamic context pill (updates dynamically based on slider position) -->
               <div id="mmbm-context-pill" class="mmbm-pill-context">
                 <span class="context-dot"></span>
-                <span id="mmbm-context-text" class="context-text">01 / BIOCLIMATIC DAYLIGHTING — Floor-to-ceiling thermal glazing</span>
+                <span id="mmbm-context-text" class="context-text">01 / BIOCLIMATIC DAYLIGHTING — Floor-to-ceiling
+                  thermal glazing</span>
               </div>
 
               <!-- Right action pill -->
               <button id="btn-scrubber-booking" class="mmbm-pill-cta" type="button">
                 <span>Schedule Private Viewing</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                  <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </button>
             </div>
@@ -308,13 +312,14 @@
 
         <!-- Part B: Interactive 3-Column Bento Space Explorer -->
         <div class="mmbm-bento-grid">
-          
+
           <!-- Card 1 (5 Columns): Sanctuary Interiors -->
           <div class="mmbm-bento-card bento-col-5 bento-card-media">
             <div class="bento-img-container">
-              <img src="images/interior-living.jpg" alt="Sanctuary Interiors - Honed Travertine & White Oak" class="bento-img">
+              <img src="images/interior-living.jpg" alt="Sanctuary Interiors - Honed Travertine & White Oak"
+                class="bento-img">
               <div class="bento-gradient-overlay"></div>
-              
+
               <!-- Hover slide-up translucent glass badge -->
               <div class="bento-slideup-badge">
                 <span class="badge-tag">CURATED RESIDENCE</span>
@@ -413,7 +418,8 @@
           </div>
           <div class="mmbm-services-header-right">
             <p class="mmbm-services-subtitle">
-              From monumental structural forms to the precision of custom interior millwork, we conceive environments that transcend modern living.
+              From monumental structural forms to the precision of custom interior millwork, we conceive environments
+              that transcend modern living.
             </p>
           </div>
         </header>
@@ -426,13 +432,16 @@
             <div class="mmbm-services-visual-stage" id="services-visual-stage">
               <!-- Visual Image Layers -->
               <div class="mmbm-service-img-layer active" data-service="1">
-                <img src="images/service-architecture.jpg" alt="MMBM Architectural Design — Bioclimatic Masterplanning" loading="lazy">
+                <img src="images/service-architecture.jpg" alt="MMBM Architectural Design — Bioclimatic Masterplanning"
+                  loading="lazy">
               </div>
               <div class="mmbm-service-img-layer" data-service="2">
-                <img src="images/service-interiors.jpg" alt="MMBM Interior Architecture — Honed Basalt &amp; Custom Millwork" loading="lazy">
+                <img src="images/service-interiors.jpg"
+                  alt="MMBM Interior Architecture — Honed Basalt &amp; Custom Millwork" loading="lazy">
               </div>
               <div class="mmbm-service-img-layer" data-service="3">
-                <img src="images/service-construction.jpg" alt="MMBM Turnkey Construction — Precision Structural Engineering" loading="lazy">
+                <img src="images/service-construction.jpg"
+                  alt="MMBM Turnkey Construction — Precision Structural Engineering" loading="lazy">
               </div>
 
               <!-- Vignette Overlay -->
@@ -441,7 +450,8 @@
               <!-- Floating Live Spec Badge (Bottom-Left) -->
               <div class="mmbm-services-spec-badge" id="services-spec-badge">
                 <span class="mmbm-spec-dot"></span>
-                <span class="mmbm-spec-text" id="services-spec-text">PHASE 01 • BIOCLIMATIC &amp; STRUCTURAL MASTERPLANNING</span>
+                <span class="mmbm-spec-text" id="services-spec-text">PHASE 01 • BIOCLIMATIC &amp; STRUCTURAL
+                  MASTERPLANNING</span>
               </div>
             </div>
           </div>
@@ -463,7 +473,8 @@
                 </div>
                 <div class="mmbm-row-drawer">
                   <p class="mmbm-row-desc">
-                    Master planning, structural concept development, and precision engineering harmonized with topography and solar orientation.
+                    Master planning, structural concept development, and precision engineering harmonized with
+                    topography and solar orientation.
                   </p>
                   <ul class="mmbm-deliverables-grid">
                     <li><span class="mmbm-dash">—</span> Biophilic integration</li>
@@ -487,7 +498,8 @@
                 </div>
                 <div class="mmbm-row-drawer">
                   <p class="mmbm-row-desc">
-                    Curated material palettes including honed basalt, custom fluted walnut, monolithic marble islands, and bespoke lighting channels.
+                    Curated material palettes including honed basalt, custom fluted walnut, monolithic marble islands,
+                    and bespoke lighting channels.
                   </p>
                   <ul class="mmbm-deliverables-grid">
                     <li><span class="mmbm-dash">—</span> Custom culinary fixtures</li>
@@ -511,7 +523,8 @@
                 </div>
                 <div class="mmbm-row-drawer">
                   <p class="mmbm-row-desc">
-                    Direct supervision from foundation to final turnover. Uncompromising structural standards executed by world-class artisans.
+                    Direct supervision from foundation to final turnover. Uncompromising structural standards executed
+                    by world-class artisans.
                   </p>
                   <ul class="mmbm-deliverables-grid">
                     <li><span class="mmbm-dash">—</span> Comprehensive project governance</li>
@@ -608,15 +621,15 @@
       </div>
     </section>
 
-    
 
-    
+
+
 
     <!-- About Section (Modeled after reference) -->
     <section id="about" class="section-about">
       <div class="container">
         <div class="about-reference-grid">
-          
+
           <!-- Left: Circular Image Composite with Floating Badges -->
           <div class="about-composite-wrapper">
             <!-- Main circular portrait -->
@@ -633,10 +646,14 @@
             <div class="about-badge-google">
               <div class="google-icon-wrap">
                 <svg width="22" height="22" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.97 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                  <path fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+                  <path fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z" />
+                  <path fill="#FBBC05"
+                    d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.97 0 12s.45 3.82 1.25 5.42l4.03-3.15z" />
+                  <path fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
                 </svg>
               </div>
               <div class="google-badge-text">
@@ -658,7 +675,7 @@
           <div class="about-content-panel">
             <div class="about-company-tag">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M4 4h7v7H4zM13 13h7v7h-7zM4 13h7v7H4zM13 4h7v7h-7z"/>
+                <path d="M4 4h7v7H4zM13 13h7v7h-7zM4 13h7v7H4zM13 4h7v7h-7z" />
               </svg>
               <span>ABOUT OUR COMPANY</span>
             </div>
@@ -668,7 +685,11 @@
             </h2>
 
             <p class="about-paragraph">
-              At _architect services we are committed to providing top-notch architectural design, structural engineering, and master construction with a focus on quality, reliability, and customer satisfaction. With over years of experience in the industry, our team of skilled professionals delivers superior custom builds, spatial renovations, and maintenance for both residential & commercial estates. We believe in going above and beyond to ensure your structural vision.
+              At HavenGrid architect services we are committed to providing top-notch architectural design, structural
+              engineering, and master construction with a focus on quality, reliability, and customer satisfaction. With
+              over years of experience in the industry, our team of skilled professionals delivers superior custom
+              builds, spatial renovations, and maintenance for both residential & commercial estates. We believe in
+              going above and beyond to ensure your structural vision.
             </p>
 
             <div class="about-stats-row">
@@ -688,11 +709,12 @@
 
             <div class="about-actions-row">
               <a href="#contact" class="btn btn-about-primary">Learn More</a>
-              
+
               <div class="about-call-widget">
                 <div class="call-icon-box">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </div>
                 <div class="call-text-box">
@@ -768,9 +790,9 @@
       </div>
     </section>
 
-    
 
-    
+
+
 
     <!-- Contact & Booking Section -->
     <section id="contact" class="section-contact">
