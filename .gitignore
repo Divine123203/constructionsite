@@ -13,3 +13,6 @@ Thumbs.db
 *.mp4
 chrome_scroll_test/
 
+
+.vercel
+.env*
