@@ -779,6 +779,7 @@
   // --- MMBM Architectural Discipline Showcase Controller ---
   function initServicesShowcase() {
     const accordionRows = document.querySelectorAll('.mmbm-accordion-row');
+    const mobileTabs = document.querySelectorAll('.mmbm-mobile-tab');
     const imageLayers = document.querySelectorAll('.mmbm-service-img-layer');
     const specTextEl = document.getElementById('services-spec-text');
     const briefBtn = document.getElementById('btn-services-brief');
@@ -809,6 +810,18 @@
         }
       });
 
+      // Update mobile quick-switch tabs
+      mobileTabs.forEach(tab => {
+        const id = tab.getAttribute('data-service');
+        if (id === serviceId) {
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+        } else {
+          tab.classList.remove('active');
+          tab.setAttribute('aria-selected', 'false');
+        }
+      });
+
       // Update left visual image layers
       imageLayers.forEach(layer => {
         const id = layer.getAttribute('data-service');
@@ -828,6 +841,14 @@
         }, 160);
       }
     }
+
+    // Attach mobile quick-switch tab listeners
+    mobileTabs.forEach(tab => {
+      const serviceId = tab.getAttribute('data-service');
+      tab.addEventListener('click', () => {
+        activateService(serviceId);
+      });
+    });
 
     // Attach listeners
     accordionRows.forEach(row => {

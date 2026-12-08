@@ -61,6 +61,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text-primary);
   overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   position: relative;
 }
@@ -1044,6 +1045,11 @@ button {
   transition: opacity 0.3s ease;
 }
 
+/* Mobile Quick-Switch Discipline Tabs (hidden on desktop) */
+.mmbm-mobile-tabs {
+  display: none;
+}
+
 /* Right Column: Accordion Index */
 .mmbm-services-index-col {
   display: flex;
@@ -1311,30 +1317,126 @@ button {
 
   .mmbm-services-showcase {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 20px;
+  }
+
+  /* Keep the visual stage + quick-switch tabs sticky below the header so switching 01/02/03 never loses the image */
+  .mmbm-services-visual-col {
+    position: sticky;
+    top: calc(var(--header-height) + 6px);
+    z-index: 15;
+    background-color: #0F1012;
+    padding-top: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .mmbm-services-visual-stage {
     position: relative;
     top: 0;
-    max-height: 480px;
+    aspect-ratio: 16 / 10;
+    max-height: 270px;
+  }
+
+  .mmbm-mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .mmbm-mobile-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.65);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .mmbm-mobile-tab .mmbm-tab-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: rgba(200, 169, 126, 0.6);
+  }
+
+  .mmbm-mobile-tab.active {
+    background: rgba(200, 169, 126, 0.14);
+    border-color: #C8A97E;
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .mmbm-mobile-tab.active .mmbm-tab-num {
+    color: #C8A97E;
+  }
+
+  .mmbm-accordion-row {
+    padding: 20px 0;
+  }
+
+  .mmbm-row-title {
+    font-size: clamp(1.35rem, 4.8vw, 1.85rem);
+  }
+
+  .mmbm-row-action {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mmbm-accordion-row.active .mmbm-row-drawer {
+    padding-top: 14px;
+    padding-bottom: 4px;
+  }
+
+  .mmbm-row-desc {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 14px;
   }
 
   .mmbm-deliverables-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
   }
 
   .mmbm-services-action-strip {
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
+    margin-top: 28px;
+    padding-top: 24px;
   }
 }
 
 @media (max-width: 600px) {
   .mmbm-services-container {
-    padding: 0 24px;
+    padding: 0 20px;
+  }
+
+  .mmbm-services-visual-stage {
+    aspect-ratio: 16 / 9;
+    max-height: 215px;
+    border-radius: 12px;
+  }
+
+  .mmbm-mobile-tab {
+    padding: 8px 6px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .mmbm-mobile-tab .mmbm-tab-num {
+    font-size: 0.68rem;
   }
 
   .mmbm-row-drawer {
@@ -1342,19 +1444,20 @@ button {
   }
 
   .mmbm-row-left {
-    gap: 14px;
+    gap: 12px;
   }
 
   .mmbm-services-spec-badge {
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
-    padding: 10px 14px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 7px 12px;
+    gap: 8px;
   }
 
   .mmbm-spec-text {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
   }
 }
 
