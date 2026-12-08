@@ -2164,33 +2164,64 @@ button {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* High-End Glass Form Inputs with Champagne/Gold Focus State */
+/* High-End Glass Form Inputs with Clear Borders & Champagne/Gold Focus State */
+.form-group input,
+.form-group select,
+.form-group textarea,
 .tour-form input,
 .tour-form select,
-.tour-form textarea {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.tour-form textarea,
+.modal-quick-form input,
+.modal-quick-form select,
+.modal-quick-form textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-sm);
   padding: 13px 16px;
   color: #ffffff;
   font-size: 0.92rem;
+  color-scheme: dark;
   transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.form-group input::placeholder,
+.form-group textarea::placeholder,
 .tour-form input::placeholder,
-.tour-form textarea::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+.tour-form textarea::placeholder,
+.modal-quick-form input::placeholder,
+.modal-quick-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
 }
 
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover,
+.tour-form input:hover,
+.tour-form select:hover,
+.tour-form textarea:hover,
+.modal-quick-form input:hover,
+.modal-quick-form select:hover,
+.modal-quick-form textarea:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
 .tour-form input:focus,
 .tour-form select:focus,
-.tour-form textarea:focus {
+.tour-form textarea:focus,
+.modal-quick-form input:focus,
+.modal-quick-form select:focus,
+.modal-quick-form textarea:focus {
   border-color: #C8A97E;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.08);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.2);
+  box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.22);
 }
 
+.form-group select option,
 .tour-form select option {
   background: #141518;
   color: #ffffff;
@@ -2335,6 +2366,12 @@ button {
   font-size: 0.9rem;
   color: var(--color-text-secondary);
   margin-bottom: 24px;
+}
+
+@media (max-width: 600px) {
+  .modal-dialog {
+    padding: 32px 24px;
+  }
 }
 
 /* ==========================================================================
