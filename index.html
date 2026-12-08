@@ -35,6 +35,22 @@
 
 <body>
 
+  <!-- Top Confirmation Alert Banner -->
+  <div id="top-alert" class="top-alert" role="alert" aria-live="assertive" aria-hidden="true">
+    <div class="top-alert-inner">
+      <div class="top-alert-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <div class="top-alert-content">
+        <span class="top-alert-title" id="top-alert-title">Tour Request Confirmed</span>
+        <p class="top-alert-message" id="top-alert-message"></p>
+      </div>
+      <button type="button" id="top-alert-close" class="top-alert-close" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </div>
+
   <!-- Loading Screen -->
   <div id="loader" class="loader">
     <div class="loader-content">

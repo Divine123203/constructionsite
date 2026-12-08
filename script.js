@@ -49,6 +49,13 @@
   const formStatus = document.getElementById('form-status');
   const btnBackToTop = document.getElementById('btn-back-to-top');
 
+  // Top Alert Elements
+  const topAlert = document.getElementById('top-alert');
+  const topAlertTitle = document.getElementById('top-alert-title');
+  const topAlertMessage = document.getElementById('top-alert-message');
+  const topAlertClose = document.getElementById('top-alert-close');
+  let topAlertTimer = null;
+
   // FAQ Elements
   const faqItems = document.querySelectorAll('.faq-item');
 
@@ -475,22 +482,47 @@
     if (modalQuickForm) {
       modalQuickForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('modal-name').value;
-        const email = document.getElementById('modal-email').value;
+        const name = document.getElementById('modal-name').value.trim();
+        const email = document.getElementById('modal-email').value.trim();
         const date = document.getElementById('modal-date').value;
 
-        if (modalStatus) {
-          modalStatus.className = 'form-status success';
-          modalStatus.textContent = `Thank you, ${name}. Your private tour request for ${date || 'upcoming dates'} has been submitted. A concierge associate will confirm via ${email}.`;
-        }
-
-        setTimeout(() => {
-          modalQuickForm.reset();
-          closeModal();
-          if (modalStatus) modalStatus.textContent = '';
-        }, 3200);
+        if (modalStatus) modalStatus.textContent = '';
+        modalQuickForm.reset();
+        closeModal();
+        showTopAlert(
+          'Private Tour Confirmed',
+          `Thank you, ${name}. Your private tour request for ${date || 'upcoming dates'} has been submitted. A concierge associate will confirm via ${email}.`
+        );
       });
     }
+  }
+
+  function showTopAlert(title, message, duration = 6000) {
+    if (!topAlert || !topAlertMessage) return;
+
+    if (topAlertTitle) topAlertTitle.textContent = title;
+    topAlertMessage.textContent = message;
+    topAlert.classList.add('show');
+    topAlert.setAttribute('aria-hidden', 'false');
+
+    if (topAlertTimer) clearTimeout(topAlertTimer);
+    topAlertTimer = setTimeout(() => {
+      hideTopAlert();
+    }, duration);
+  }
+
+  function hideTopAlert() {
+    if (!topAlert) return;
+    topAlert.classList.remove('show');
+    topAlert.setAttribute('aria-hidden', 'true');
+    if (topAlertTimer) {
+      clearTimeout(topAlertTimer);
+      topAlertTimer = null;
+    }
+  }
+
+  if (topAlertClose) {
+    topAlertClose.addEventListener('click', hideTopAlert);
   }
 
   function openModal() {
@@ -510,18 +542,15 @@
     if (tourForm) {
       tourForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('form-name').value;
-        const email = document.getElementById('form-email').value;
+        const name = document.getElementById('form-name').value.trim();
+        const email = document.getElementById('form-email').value.trim();
 
-        if (formStatus) {
-          formStatus.className = 'form-status success';
-          formStatus.textContent = `Thank you, ${name}. Your inquiry has been dispatched to the _architect concierge team. We will contact you at ${email} shortly.`;
-        }
-
+        if (formStatus) formStatus.textContent = '';
         tourForm.reset();
-        setTimeout(() => {
-          if (formStatus) formStatus.textContent = '';
-        }, 5000);
+        showTopAlert(
+          'Tour Request Confirmed',
+          `Thank you, ${name}. Your inquiry has been dispatched to the HavenGrid concierge team. We will contact you at ${email} shortly.`
+        );
       });
     }
 
